@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fixed Testimonial Slider</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #f6f5ef;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+      }
+
+      .testimonial-section {
+        max-width: 1200px;
+        margin: 100px auto;
+        display: flex;
+        gap: 40px;
+        align-items: stretch;
+      }
+
+      /* LEFT CARD */
+      .testimonial-content {
+        flex: 1;
+        background: #6e8b6f;
+        color: #fff;
+        padding: 35px 55px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* SLIDER AREA */
+      .slider-wrapper {
+        overflow: hidden;
+        border-bottom: 1px solid white;
+        padding-bottom: 25px;
+      }
+
+      .testimonial-track {
+        display: flex;
+        transition: transform 0.6s ease;
+        width: 100%;
+      }
+
+      .testimonial {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
+
+      .testimonial p {
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 24px;
+      }
+
+      .author {
+        font-size: 22px;
+        font-weight: 500;
+        margin-bottom: 6px;
+      }
+
+      .designation {
+        font-size: 13px;
+        letter-spacing: 2px;
+        opacity: 0.9;
+      }
+
+      /* FOOTER (DOTS + NAV) */
+      .testimonial-footer {
+        /* border-top: 1px solid rgb(9, 79, 51); */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 40px;
+      }
+
+      /* DOTS */
+      .dots {
+        display: flex;
+        gap: 10px;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        background: rgba(255, 255, 255, 0.4);
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      .dot.active {
+        background: #fff;
+      }
+
+      /* NAV BUTTONS */
+      .nav-buttons {
+        display: flex;
+        gap: 20px;
+      }
+
+      .nav-buttons button {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        width: 24px;
+        height: 24px;
+      }
+
+      .nav-buttons button::before {
+        content: "";
+        display: block;
+        width: 14px;
+        height: 14px;
+        border-top: 2px solid #fff;
+        border-right: 2px solid #fff;
+        transform: rotate(45deg);
+      }
+
+      .prev::before {
+        transform: rotate(-135deg) !important;
+      }
+
+      /* RIGHT IMAGE (STATIC) */
+      .testimonial-image {
+        flex: 0.5;
+      }
+
+      .testimonial-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      @media (max-width: 900px) {
+        .testimonial-section {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="testimonial-section">
+      <!-- LEFT -->
+      <div class="testimonial-content">
+        <div class="slider-wrapper">
+          <div class="testimonial-track" id="track">
+            <div class="testimonial">
+              <p>
+                “From the first consultation to the final cleanup, Gulf Catering
+                made our 500-person corporate gala absolutely seamless. The food
+                was outstanding, and the service was impeccable.”
+              </p>
+              <div class="author">Rafeeq Kamran</div>
+              <div class="designation">
+                HR DIRECTOR, MAJOR FINANCIAL INSTITUTION
+              </div>
+            </div>
+
+            <div class="testimonial">
+              <p>
+                “The professionalism and attention to detail were beyond
+                expectations. Every guest was impressed with the quality and
+                presentation.”
+              </p>
+              <div class="author">Ayesha Malik</div>
+              <div class="designation">EVENT MANAGER</div>
+            </div>
+
+            <div class="testimonial">
+              <p>
+                “Reliable, elegant, and delicious. Gulf Catering delivered a
+                flawless experience for our annual corporate event.”
+              </p>
+              <div class="author">Imran Shaikh</div>
+              <div class="designation">OPERATIONS HEAD</div>
+            </div>
+
+            <div class="testimonial">
+              <p>
+                “Reliable, elegant, and delicious. Gulf Catering delivered a
+                flawless experience for our annual corporate event.”
+              </p>
+              <div class="author">Imran Shaikh</div>
+              <div class="designation">OPERATIONS HEAD</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="testimonial-footer">
+          <div class="dots" id="dots"></div>
+          <div class="nav-buttons">
+            <button class="prev" id="prev"></button>
+            <button class="next" id="next"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="testimonial-image">
+        <img
+          src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f"
+          alt="Catering"
+        />
+      </div>
+    </section>
+
+    <script>
+      const track = document.getElementById("track");
+      const testimonials = document.querySelectorAll(".testimonial");
+      const dotsContainer = document.getElementById("dots");
+      const nextBtn = document.getElementById("next");
+      const prevBtn = document.getElementById("prev");
+
+      let index = 0;
+      const total = testimonials.length;
+
+      testimonials.forEach((_, i) => {
+        const dot = document.createElement("div");
+        dot.className = "dot" + (i === 0 ? " active" : "");
+        dot.onclick = () => moveTo(i);
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = document.querySelectorAll(".dot");
+
+      function moveTo(i) {
+        index = i;
+        track.style.transform = `translateX(-${i * 100}%)`;
+        dots.forEach((d) => d.classList.remove("active"));
+        dots[i].classList.add("active");
+      }
+
+      nextBtn.onclick = () => moveTo((index + 1) % total);
+      prevBtn.onclick = () => moveTo((index - 1 + total) % total);
+
+      setInterval(() => {
+        moveTo((index + 1) % total);
+      }, 5000);
+    </script>
+  </body>
+</html>
